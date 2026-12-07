@@ -20,10 +20,10 @@ FORECAST = (
     "and $6.5bn has left the funds in 2026. The Fed is near-certain to hike "
     "25bp to 4.00-4.25% on 9 Dec, with PCE inflation at 3.8%, a three-year "
     "high. Against that, the 4 Dec flush cleared leveraged longs, and "
-    "$49.5bn of ETF money remains invested since launch. Call: $49,500 on "
-    "Christmas Day, range $44,000-$54,000, confidence 55%. Wrong if ETF "
+    "$49.5bn of ETF money remains invested since launch. Wrong if ETF "
     "outflows top $1bn in a week, the Fed hikes 50bp, or BTC closes below "
-    "$43,000."
+    "$43,000. Call: $49,500 on Christmas Day, range $44,000-$54,000, "
+    "confidence 55%."
 )
 
 
@@ -37,6 +37,9 @@ def main() -> None:
     for marker in ("Christmas Day", "range $", "confidence"):
         if marker not in text:
             raise SystemExit(f"entry is missing required marker: {marker}")
+    final_sentence = text.rstrip().rsplit(". ", 1)[-1]
+    if "Call:" not in final_sentence or "confidence" not in final_sentence:
+        raise SystemExit("entry must end with the price call, range and confidence")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
